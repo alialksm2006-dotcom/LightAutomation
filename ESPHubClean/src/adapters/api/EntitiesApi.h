@@ -6,6 +6,7 @@
 #include "adapters/data_manager/EntityStorage.h"
 #include "adapters/data_manager/LightTempStore.h"
 #include "adapters/espnow/WirelessDiscovery.h"
+#include "infrastructure/repository/EntitiesRepository.h"
 #include "adapters/web/html/EntitiesPage.h"
 #include "WebAuth.h"
 #include <functional>

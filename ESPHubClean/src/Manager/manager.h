@@ -76,7 +76,7 @@ public:
     {
         MainApi::handle();
         // remoteXY.loop();
-        // blynkAdapter.run();
+        blynkAdapter.run();
         // switchesRepo.update(toggleUseCase);
     }
 };

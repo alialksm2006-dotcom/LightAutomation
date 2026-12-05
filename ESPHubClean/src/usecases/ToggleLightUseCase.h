@@ -4,6 +4,9 @@
 #include "adapters\data_manager\LightTempStore.h"
 #include "domain/entities/protocol/Protocol.h"
 #include "adapters/data_manager/ProtocolTempStore.h"
+#include "adapters/data_manager/EntityStorage.h"
+#include "infrastructure/GpioConnection.h"
+#include "infrastructure/GpioConnectionData.h"
 #include "adapters/data_manager/LightTempStore.h"
 #include <string>
 #include <vector>
@@ -30,7 +33,15 @@ public:
             light->turnOn();
         }
 
-        Protocol protocol = ProtocolTempStore::getProtocolByID(id);
+        const Protocol *protocol = ProtocolStorage::find(light->getProtocolId());
+        if (protocol && protocol->getKind() == Protocol::Kind::WIRED)
+        {
+            GpioConnectionData data;
+            data.init(light->getOutputNumber());
+            GpioConnection connection;
+            connection.init(&data);
+            connection.execute(*light, &data);
+        }
 
         for (auto *dashboard : dashboards)
         {

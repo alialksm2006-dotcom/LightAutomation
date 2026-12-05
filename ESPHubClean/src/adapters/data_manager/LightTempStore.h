@@ -79,3 +79,5 @@ static int addLight(const Light &light)
 
 
 };
+
+using LightStorage = LightTempStore;
