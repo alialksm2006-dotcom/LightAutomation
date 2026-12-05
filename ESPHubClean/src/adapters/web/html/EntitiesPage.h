@@ -1,9 +1,9 @@
 #pragma once
 
 #include "adapters/api/EspServer.h"
-#include "adapters/data_manager/ControllerSourceStorage.h"
+#include "adapters/data_manager/ControllerSourceTempStore.h"
 #include "adapters/data_manager/EntityStorage.h"
-#include "adapters/data_manager/LightStorage.h"
+#include "adapters/data_manager/LightTempStore.h"
 
 class EntitiesPage
 {

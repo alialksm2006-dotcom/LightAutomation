@@ -21,7 +21,7 @@ public:
 
     void handleVirtualPin(uint8_t vpin, int value);
 
-    void updateLightState(const Light& light) override;
+    void updateLightState(int id) override;
 
     std::string getName() override;
 };

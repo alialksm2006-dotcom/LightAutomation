@@ -3,8 +3,8 @@
 #include <memory>
 #include "domain/entities/ControllerSource/ControllerSource.h"
 #include "domain/entities/ControllerSource/ButtonSource.h"
-#include "LightControllerSourceStorage.h"
-class ControllerSourceStorage
+#include "LightControllerSourceTempStore.h"
+class ControllerSourceTempStore
 {
 private:
     static std::vector<ControllerSource> sources;
@@ -13,7 +13,7 @@ private:
     static int buttonId;
 
 public:
-    ControllerSourceStorage()
+    ControllerSourceTempStore()
     {
     }
 

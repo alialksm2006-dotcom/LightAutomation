@@ -1,15 +1,17 @@
 #pragma once
 #include <string>
 #include "Protocol.h"
-class EspNowProtocol : public Protocol
+class EspNowProtocol
 {
 private:
+    int id;
+    int protocolID;
     int mac[6];
     int channel;
 
 public:
-    EspNowProtocol(int id, std::string name, int mac[6], int channel)
-        : Protocol(id, name, Protocol::Kind::WIRELESS), channel(channel)
+    EspNowProtocol(int id, std::string name, int mac[6], int channel, int protocolID)
+        : channel(channel),id(id),protocolID(protocolID)
     {
         for (int i = 0; i < 6; i++)
         {

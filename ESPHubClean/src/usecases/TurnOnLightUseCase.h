@@ -3,23 +3,23 @@
 #include "ports/ILightExecuteConnection.h"
 #include <TelnetStream.h>
 #include "ports/IDashboardPort.h"
+#include "adapters/data_manager/LightTempStore.h"
 
 #include <vector>
 class TurnOnLightUseCase {
-IRepoPort *repo;
+
     std::vector<IDashboardPort*> &dashboards;
 
 public:
-    TurnOnLightUseCase( IRepoPort *repo,std::vector<IDashboardPort*> &dashboards) : repo(repo),dashboards(dashboards)
+    TurnOnLightUseCase( std::vector<IDashboardPort*> &dashboards) : dashboards(dashboards)
          {}
 
     void execute( int id ,std::string sourceUI) {
-        IRepoPort::SmartDevice* light = repo->getDeviceById(id);
-        if(light==nullptr||light->lightEntity.getState())
+Light* light = LightTempStore::getLightById(id);
+        if(light==nullptr||light->getState())
             return;
-            if(light->lightEntity.getState()) return ;
-            light->lightEntity.turnOn();
-            light->executeConnection->execute(light->lightEntity, light->lightConnectionData);
+            if(light->getState()) return ;
+            light->turnOn();
 
             
 
@@ -27,7 +27,7 @@ public:
         {
             if(sourceUI==dashboard->getName())
                         break;
-            dashboard->updateLightState(light->lightEntity);
+            dashboard->updateLightState(id);
         }
     }
 };

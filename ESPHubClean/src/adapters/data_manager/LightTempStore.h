@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include "domain/entities/Light.h"
-class LightStorage
+class LightTempStore
 {   
 private:
 static std::vector<Light> lights;
@@ -65,5 +65,17 @@ static int addLight(const Light &light)
                 light.room = name;
         }
     }
+
+ 
+    static Light *getLightById(int id)
+    {
+        for (Light &light : lights)
+        {
+            if (light.id == id)
+                return &light;
+        }
+        return nullptr;
+    }
+
 
 };
